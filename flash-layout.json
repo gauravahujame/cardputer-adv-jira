@@ -1,0 +1,8 @@
+{
+  "chip": "esp32s3",
+  "flash_size_bytes": 8388608,
+  "bootloader_offset": 0,
+  "partition_table_offset": 32768,
+  "boot_app0_offset": 57344,
+  "evidence": "M5Stack ADV PlatformIO 6.7.0 recipe and Espressif Arduino ESP32-S3 default layout; verify generated upload command before physical flashing"
+}

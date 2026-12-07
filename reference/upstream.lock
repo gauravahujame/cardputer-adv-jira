@@ -1,0 +1,7 @@
+# name url commit branch-at-verification
+M5Cardputer https://github.com/m5stack/M5Cardputer.git bf64d3178ab43928fa02365fbe3937cec99716ad master
+M5Unified https://github.com/m5stack/M5Unified.git fb20bf98cf73416bf15e004cd4b2237972900f7d master
+M5GFX https://github.com/m5stack/M5GFX.git 504242a08f9f0518455596316cd83e92c66aeb10 master
+UserDemo https://github.com/m5stack/M5Cardputer-UserDemo.git 9d7190317d49ff87fa98db345b049ed77c5a1780 CardputerADV
+M5Launcher https://github.com/bmorcelli/Launcher.git a36e7439b87489bc7b5afaddd69ff7f00cbea1ae main
+M5Apps https://github.com/d4rkmen/M5Apps.git e35868a3ae9d5799f95531031b7e5bb5fa9b37b4 main

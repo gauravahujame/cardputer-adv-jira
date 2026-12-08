@@ -14,7 +14,7 @@ PlatformIO and Arduino starter for the **M5Stack Cardputer ADV only**. The initi
 
 `bootstrap.sh` needs network access for PlatformIO and pinned dependencies. `sync-reference.sh` downloads the official schematics and checks out the recorded upstream commits for offline study. The source registry is in [docs/sources.md](docs/sources.md).
 
-The firmware cycles through system, input, storage, network and sensor pages with the keyboard. Press `W` to start a Wi-Fi scan and `A` for a brief tone. All diagnostics are best effort; absent peripherals are reported without stopping the UI. Serial output is at 115200 baud.
+The firmware cycles through system, input, storage, network and sensor pages with the keyboard. Press `W` to open the Wi-Fi page and scan. Use Up/Down to select a network and Enter to connect; secured networks prompt for a password. Backspace edits the password, Esc cancels entry or leaves the Wi-Fi page. Press `A` for a brief tone. Passwords are kept only in memory during connection and are not saved by the firmware. All diagnostics are best effort; absent peripherals are reported without stopping the UI. Serial output is at 115200 baud.
 
 ## Artifacts
 

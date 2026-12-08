@@ -5,3 +5,8 @@ dist/
 reference/upstream/
 __pycache__/
 *.pyc
+.DS_Store
+# Device secrets and issue data
+jira.json
+jira-cache.json
+jira-cache.tmp

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "enabled": false,
+  "site_url": "https://your-site.atlassian.net",
+  "auth": {
+    "email": "you@example.com",
+    "api_token": "REPLACE_WITH_API_TOKEN",
+    "scoped_token": false,
+    "cloud_id": ""
+  },
+  "boards": [
+    { "id": 123, "name": "Team board", "enabled": true },
+    { "id": 456, "name": "Other board", "enabled": false, "jql": "assignee = currentUser() AND statusCategory != Done" }
+  ],
+  "jql": "assignee = currentUser() AND statusCategory != Done",
+  "sort": "updated_desc",
+  "refresh_minutes": 15,
+  "page_size": 10,
+  "request_timeout_seconds": 10,
+  "persistent_cache": false
+}

@@ -22,6 +22,27 @@ Copy [jira.example.json](jira.example.json) to `/config/jira.json` on microSD, s
 
 `scripts/package.sh` writes an application image and a standalone merged image to `dist/`, with `manifest.json` and SHA-256 checksums. The application image is for an **app partition**, never address zero. The merged image starts at address zero and includes the bootloader and partition table; installing it replaces those regions. See [docs/firmware-compatibility.md](docs/firmware-compatibility.md) before using a launcher. No physical device is flashed by the normal build or package commands.
 
+### Download a build
+
+For a published version, open this repository's **Releases** page, choose a `v*` release and download the binary you need. Download `SHA256SUMS` too if you want to verify the file. The release also includes `manifest.json` with the exact built offsets and sizes and `INSTALL.md` with a short installation summary. A tagged release is built and verified by [GitHub Actions](.github/workflows/release.yml) before its files are attached. Maintainers publish a version by pushing a `v*` Git tag.
+
+For a test build without a release, open this repository's **Actions** tab, run **Firmware release** manually, then download the `cardputer-adv-jira-firmware` artifact from that run and unzip it. Manual runs do not publish a release. Artifacts are retained for 30 days.
+
+### Install on Cardputer ADV
+
+Use these images only with the **M5Stack Cardputer ADV**. Back up device data before replacing firmware. For a direct installation, download `cardputer-adv-standalone.bin`, connect the ADV by USB, identify its serial port, and run:
+
+```sh
+python3 -m pip install 'esptool==4.5.1'
+python3 -m esptool --chip esp32s3 --port PORT write_flash 0x0 cardputer-adv-standalone.bin
+```
+
+Replace `PORT` with the serial port for your device (for example, `/dev/ttyACM0`, `/dev/cu.usbmodem...` or `COM3`). The standalone image replaces the bootloader, partition table and app; it can make existing flash data inaccessible. It does not install Jira credentials. Prepare a microSD card with `/config/jira.json` as described in [Jira setup](docs/jira.md).
+
+On Windows, use `py` instead of `python3` in the commands above.
+
+`cardputer-adv-app.bin` is an application-only image for a compatible app partition. **Do not flash it at address zero.** A launcher chooses its own app address; launcher installation is not yet validated for this firmware. See [firmware compatibility](docs/firmware-compatibility.md) before using that image.
+
 ## Repository layout
 
 - `src/`: Jira dashboard and hardware services.

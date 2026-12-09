@@ -144,7 +144,10 @@ def make():
         "target": "M5Stack Cardputer ADV only", "chip": config["chip"],
         "git_commit": commit, "flash_size_bytes": config["flash_size_bytes"],
         "partition_table": entries, "layout_evidence": config["evidence"],
-        "build_layout": captured,
+        "build_layout": {**captured, "extra_images": [
+            {"offset": item["offset"], "path": Path(item["path"]).name}
+            for item in captured["extra_images"]
+        ]},
         "hardware_validated": False, "launcher_validated": False,
         "merged_components": components,
         "artifacts": [

@@ -33,13 +33,14 @@ For a test build without a release, open this repository's **Actions** tab, run 
 Use these images only with the **M5Stack Cardputer ADV**. Back up device data before replacing firmware. For a direct installation, download `cardputer-adv-standalone.bin`, connect the ADV by USB, identify its serial port, and run:
 
 ```sh
-python3 -m pip install 'esptool==4.5.1'
-python3 -m esptool --chip esp32s3 --port PORT write_flash 0x0 cardputer-adv-standalone.bin
+python3 -m venv .esptool-venv
+.esptool-venv/bin/python -m pip install 'esptool==4.5.1'
+.esptool-venv/bin/python -m esptool --chip esp32s3 --port PORT write_flash 0x0 cardputer-adv-standalone.bin
 ```
 
 Replace `PORT` with the serial port for your device (for example, `/dev/ttyACM0`, `/dev/cu.usbmodem...` or `COM3`). The standalone image replaces the bootloader, partition table and app; it can make existing flash data inaccessible. It does not install Jira credentials. Prepare a microSD card with `/config/jira.json` as described in [Jira setup](docs/jira.md).
 
-On Windows, use `py` instead of `python3` in the commands above.
+On Windows, use `py -m venv .esptool-venv`, then `.esptool-venv\Scripts\python` in the other two commands.
 
 `cardputer-adv-app.bin` is an application-only image for a compatible app partition. **Do not flash it at address zero.** A launcher chooses its own app address; launcher installation is not yet validated for this firmware. See [firmware compatibility](docs/firmware-compatibility.md) before using that image.
 

@@ -41,6 +41,13 @@ jobs:
             dist/manifest.json
             dist/SHA256SUMS
             dist/INSTALL.md
+      - name: Download build for transfer check
+        uses: actions/download-artifact@v8
+        with:
+          name: cardputer-adv-jira-firmware
+          path: downloaded
+      - name: Verify downloaded build
+        run: cd downloaded && sha256sum --check SHA256SUMS
 
   release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')

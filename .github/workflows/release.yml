@@ -13,8 +13,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Install pinned toolchain
@@ -30,7 +30,7 @@ jobs:
           cd dist
           sha256sum --check SHA256SUMS
       - name: Upload verified build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cardputer-adv-jira-firmware
           if-no-files-found: error
@@ -50,7 +50,7 @@ jobs:
       contents: write
     steps:
       - name: Download verified build
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: cardputer-adv-jira-firmware
           path: dist
